@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cybersafe - Cybersecurity Awareness</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        /* Navigation */
+        nav {
+            background: #071a2f;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: #00d9ff;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav ul li a:hover {
+            color: #00d9ff;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            background: linear-gradient(135deg, #071a2f, #123d5c);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #00d9ff;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #00d9ff;
+            color: #071a2f;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: white;
+        }
+
+        /* General Section */
+        section {
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 40px;
+            color: #071a2f;
+        }
+
+        /* Threat Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card .icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            color: #123d5c;
+        }
+
+        .card p {
+            line-height: 1.5;
+            color: #555;
+        }
+
+        /* Safety Tips */
+        .tips {
+            background: #eaf7fb;
+        }
+
+        .tip-list {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .tip {
+            background: white;
+            margin: 15px 0;
+            padding: 20px;
+            border-left: 5px solid #00bcd4;
+            border-radius: 5px;
+        }
+
+        .tip h3 {
+            margin-bottom: 8px;
+            color: #071a2f;
+        }
+
+        /* Password Section */
+        .password-box {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .password-box input {
+            width: 100%;
+            padding: 14px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        .result {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Quiz */
+        .quiz {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .quiz h3 {
+            margin-bottom: 20px;
+        }
+
+        .quiz button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 14px;
+            border: none;
+            border-radius: 7px;
+            background: #071a2f;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .quiz button:hover {
+            background: #00a9c7;
+        }
+
+        #quizResult {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: #071a2f;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* Mobile */
+        @media (max-width: 700px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 12px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">🛡️ Cyber secure</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#Cyber Risks">Cyber Risks</a></li>
+            <li><a href="#guide">Security guide</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Home -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>Smart Security<span> Safe Digital Living</span></h1>
+
+            <p>
+Your guide to protecting personal data and device security
+                
+            </p>
+
+            <a href="#threats" class="btn">
+                Start Navigating
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ⚠️Cyber Risks -->
+    <section id="Cyber Risks">
+
+        <h2 class="section-title">
+            Cyber Risks
+        </h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon">🎣</div>
+
+                <h3>Phishing</h3>
+
+                <p>
+                   Fake, deceptive emails and web pages built to steal your personal account logins.
+                </p>
+            </div>
+
+
+            <div class="card">
+                <div class="icon">🐛</div>
+
+                <h3>Malware</h3>
+
+                <p>
+                   Background tracking viruses or harmful programs that break into your host device.
+                </p>
+            </div>
+
+
+            <div class="card">
+                <div class="icon">🗝️</div>
+
+                <h3>password attack</h3>
+
+                <p>
+                    Attackers may try to guess or obtain
+                    passwords to access accounts.
+                </p>
+            </div>
+
+
+            <div class="card">
+                <div class="icon">👥</div>
+
+                <h4>Social Engineering</h4>
+
+                <p>
+                    Tricking victims into revealing critical passwords through strategic lies or panic.
+                </p>
+            </div>
+<div class="card">
+                <div class="icon"> 🎭</div>
+
+                <h4>Identity Theft</h4>
+
+                <p>
+Criminal use of stolen personal identity points to perform unauthorized scams or fraud.
+                                    </p>
+            </div>
+<div class="card">
+                <div class="icon">🔒</div>
+
+                <h4>Ransomware</h4>
+
+                <p>
+Extortion software that locks up important personal records until money is paid to hackers.
+                              </p>
+            </div>
+
+
+
+
+        </div>
+
+    </section>
+
+
+    <!--🕵️ Security guide-->
+    <section class="guide" id="guide">
+
+        <h2 class="section-title">
+             🕵️Security guide
+        </h2>
+
+        <div class="tip-list">
+
+            <div class="tip">
+                <h3>🔐 Use Strong Passwords</h3>
+                <p>
+                    Use long, unique passwords for your important accounts.
+                </p>
+            </div>
+
+
+            <div class="tip">
+                <h3>🔑 Enable Two-Factor Authentication</h3>
+                <p>
+                    Add an extra verification step to protect your accounts.
+                </p>
+            </div>
+
+
+            <div class="tip">
+                <h3>📧 Be Careful With Emails</h3>
+                <p>
+                    Don't click suspicious links or open unexpected attachments.
+                </p>
+            </div>
+
+
+            <div class="tip">
+                <h3>📲 Keep Software Updated</h3>
+                <p>
+                    Install updates to receive important security fixes.
+                </p>
+            </div>
+
+
+            <div class="tip">
+                <h3>🌐 Check Websites</h3>
+                <p>
+                    Before entering sensitive information, make sure you
+                    are using the correct website.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Password Awareness -->
+    <section>
+
+        <h2 class="section-title">
+            🔐 Password Awareness
+        </h2>
+
+        <div class="password-box">
+
+            <h3>Check Your Password Strength</h3>
+
+            <p>
+                Don't enter a real password. Use an example password
+                for this demonstration.
+            </p>
+
+            <input
+                type="text"
+                id="password"
+                placeholder="Enter an example password"
+                oninput="checkPassword()"
+            >
+
+            <div class="result" id="passwordResult">
+                Password strength will appear here.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!--❓ Quiz -->
+    <section id="quiz">
+
+        <h2 class="section-title">
+            ❓ Cybersecurity Quiz
+        </h2>
+
+        <div class="quiz">
+
+            <h3>
+                What should you do if you receive a suspicious email?
+            </h3>
+
+            <button onclick="wrongAnswer()">
+                Click the link immediately
+            </button>
+
+            <button onclick="correctAnswer()">
+                Verify the sender and avoid suspicious links
+            </button>
+
+            <button onclick="wrongAnswer()">
+                Share your password with the sender
+            </button>
+
+            <p id="quizResult"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 CyberSafe | Cybersecurity Awareness Website
+        </p>
+
+        <p>
+            Stay Alert • Stay Secure • Stay Safe
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        function checkPassword() {
+
+            let password =
+                document.getElementById("password").value;
+
+            let result =
+                document.getElementById("passwordResult");
+
+            if (password.length === 0) {
+
+                result.innerHTML =
+                    "Password strength will appear here.";
+
+            }
+
+            else if (password.length < 8) {
+
+                result.innerHTML =
+                    "⚠️ Weak - Try using a longer example password.";
+
+            }
+
+            else if (password.length < 12) {
+
+                result.innerHTML =
+                    "🟡 Moderate - Consider making it longer and unique.";
+
+            }
+
+            else {
+
+                result.innerHTML =
+                    "🟢 Stronger example - Long and unique passwords are better.";
+
+            }
+        }
+
+
+        function correctAnswer() {
+
+            document.getElementById("quizResult").innerHTML =
+                "✅ Correct! Always verify suspicious messages before interacting with them.";
+
+        }
+
+
+        function wrongAnswer() {
+
+            document.getElementById("quizResult").innerHTML =
+                "❌ Incorrect. Don't click suspicious links or share passwords.";
+
+        }
+
+    </script>
+
+</body>
+</html>
