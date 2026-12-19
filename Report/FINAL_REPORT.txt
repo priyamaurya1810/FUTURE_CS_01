@@ -1,0 +1,18 @@
+FINAL WEBSITE INSPECTION REPORT
+
+Project Name: CyberSafe
+
+1. Introduction
+   CyberSafe is a website created to spread cybersecurity awareness.
+
+2. Inspection
+   The website was opened in Microsoft Edge and inspected using Developer Tools.
+
+3. Findings
+   The website returned HTTP status 304 Not Modified.
+
+4. Result
+   The website was accessible during inspection.
+
+5. Conclusion
+   Basic website inspection was completed successfully. Further security testing is required.

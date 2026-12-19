@@ -1,0 +1,29 @@
+CYBERSAFE WEBSITE – FINDINGS
+
+1. Website Loading
+
+The CyberSafe website opened successfully in the browser.
+
+2. Navigation Bar
+
+The navigation bar is visible and helps users move between website sections.
+
+3. Cyber Risks Section
+
+The website displays information about common cyber risks.
+
+4. Security Guide
+
+The security guide provides basic cybersecurity awareness and safety tips.
+
+5. Quiz Section
+
+The quiz section helps users test their cybersecurity knowledge.
+
+6. Network Testing
+
+The website request was checked using browser Developer Tools.
+
+7. Conclusion
+
+The CyberSafe website is working successfully and provides basic cybersecurity awareness.
